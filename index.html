@@ -118,7 +118,7 @@ nav a.on{color:var(--coral)}
     <h2>Cardápio</h2>
     <div class="chips" id="filtros"></div>
     <div class="card" id="pratos"></div>
-    <p class="note">Pratos da loja tirados do cardápio do Coco Bambu Anhembi (preços de 11/12). Calorias e proteína são estimativas do Claude, não dados oficiais do restaurante. Café e jantar em casa são opções leves para os dias de turno.</p>
+    <p class="note">Pratos da loja tirados do cardápio do Coco Bambu Anhembi (preços de 11/12), já com o jeito de pedir: sem batata, legumes no lugar, proteína dupla, molho à parte. Calorias, proteína e carboidrato são estimativas do Claude, não dados oficiais do restaurante.</p>
   </section>
 
   <section class="view" id="v-perfil">
@@ -172,37 +172,44 @@ let escala={};let strava=[];let saude=null;let plano=null;let reg={};let db=null
 const TNOME={A:'Abertura',F:'Fechamento',I:'Intercalado',AF:'Abertura e fechamento',FO:'Folga'};
 
 const PRATOS=[
- // [nome, grupo, kcal, proteína g, dica]. Pratos da loja: cardápio Coco Bambu Anhembi (Tagme, 11/12/2026). kcal e proteína são estimativas.
- ['Frango Grelhado (200 g de frango + legumes)','Proteico',450,60,'Melhor escolha do dia a dia. R$ 95'],
- ['Filé Grelhado (200 g de filé + legumes)','Proteico',550,58,'R$ 150'],
- ['Tilápia Grelhada (150 g + legumes)','Proteico',330,35,'Leve e proteica. R$ 105'],
- ['Camarão Grelhado (8 camarões grandes + legumes)','Proteico',380,40,'R$ 119'],
- ['Salada Caesar com frango (200 g)','Proteico',550,50,'Molho à parte, poucos croûtons. R$ 71'],
- ['Frango Primavera (metade do prato de 400 g)','Proteico',550,55,'Frango com estragão, legumes e arroz de alho. Divida ou guarde metade'],
- ['Pescada Amarela Meunière (metade do prato)','Proteico',550,42,'Com legumes grelhados e arroz de brócolis'],
- ['Salmão em Crosta de Gergelim (metade do prato)','Proteico',650,45,'Bom para ômega 3; molho teriyaki tem açúcar'],
- ['Refeição dos funcionários (prato montado)','Proteico',650,40,'Metade salada, um quarto proteína, um quarto arroz e feijão'],
- ['Salada Light','Leve',250,8,'Sozinha tem pouca proteína: junte um Frango Grelhado ou ovos em casa. R$ 70'],
- ['Salada Tropical (95 g de camarão)','Leve',450,22,'Molho à parte. R$ 75'],
- ['Kids Frango com legumes','Leve',350,28,'Troque a batata frita por legumes. R$ 52'],
- ['Kids Peixe (tilápia, pesto, arroz e purê)','Leve',380,25,'R$ 54'],
- ['Kids Filé com legumes','Leve',400,28,'Troque a batata frita por legumes. R$ 72'],
- ['Camarão Grelhado (1 pessoa, com arroz de brócolis)','Leve',600,35,'Prato individual. R$ 83,90'],
- ['Frango Crispy (1 pessoa)','Ocasional',1000,45,'Frito: deixe para a folga'],
- ['Filé à Parmegiana (1 pessoa)','Ocasional',1100,50,'No máximo 1 vez na semana'],
- ['Camarão Coco Bambu (1 pessoa)','Ocasional',1000,35,'Cremoso e gratinado: ocasional'],
- ['Strogonoff de Filé Mignon (metade do prato)','Ocasional',800,45,'Ocasional'],
- ['Picanha Coco Bambu (meia porção, dividida)','Ocasional',900,50,'Só dividindo'],
- ['3 ovos mexidos + 1 pão integral + 1 fruta','Café em casa',400,28,'O padrão do dia de turno'],
- ['Iogurte natural 170 g + 30 g de aveia + fruta + 1 dose de whey','Café em casa',380,35,'Rápido para dia de abertura'],
- ['Tapioca média com 2 ovos e queijo branco','Café em casa',380,24,''],
- ['Vitamina: 300 ml de leite desnatado + banana + aveia + whey','Café em casa',420,38,'Dá para tomar no caminho'],
- ['Omelete de 3 ovos com legumes + salada','Jantar em casa',350,24,'Bom depois do fechamento, se tiver fome'],
- ['150 g de frango grelhado + legumes + salada','Jantar em casa',350,45,'Em dia de treino, junte 3 colheres de arroz'],
- ['Atum ou sardinha + salada grande com azeite','Jantar em casa',380,35,''],
- ['Sopa de legumes com 150 g de frango desfiado','Jantar em casa',350,38,'Boa para fazer em quantidade'],
- ['Wrap integral com frango e salada','Jantar em casa',420,35,''],
+ // [id, nome, grupo, kcal, proteína g, carboidrato g, como pedir]. Loja: cardápio Coco Bambu Anhembi (Tagme, 11/12/2026). Números são estimativas do Claude.
+ ['frango','Frango Grelhado (200 g de frango + legumes)','Refeição na loja',400,62,18,'Peça sem a batata e com legumes dobrados. R$ 95'],
+ ['frangoArroz','Frango Grelhado + 3 colheres de arroz','Refeição na loja',520,64,45,'Peça sem a batata; o arroz é para dia de treino'],
+ ['kidsFrangoDuplo','Kids Frango com proteína dupla (200 g)','Refeição na loja',480,62,35,'Legumes no lugar da batata frita, meia porção de arroz'],
+ ['tilapiaDupla','Tilápia Grelhada com proteína dupla (300 g)','Refeição na loja',450,66,15,'Peça sem a batata'],
+ ['tilapiaArroz','Tilápia Grelhada (150 g) + 3 colheres de arroz','Refeição na loja',450,36,45,'Peça sem a batata; boa para levar para casa'],
+ ['fruta','1 fruta','Lanche na loja',80,1,20,''],
+ ['file','Filé Grelhado (200 g de filé + legumes)','Refeição na loja',480,58,15,'Peça sem a batata. R$ 150'],
+ ['camarao','Camarão Grelhado (8 camarões grandes + legumes)','Refeição na loja',330,42,15,'Peça sem a batata. R$ 119'],
+ ['caesar','Salada Caesar com frango (200 g)','Refeição na loja',450,52,10,'Molho à parte e sem croûtons. R$ 71'],
+ ['kidsPeixeDuplo','Kids Peixe com proteína dupla (200 g de tilápia)','Refeição na loja',420,45,25,'Legumes no lugar do purê'],
+ ['lightFrango','Salada Light + 200 g de frango grelhado','Refeição na loja',420,55,15,'A salada sozinha tem pouca proteína. Molho de iogurte à parte'],
+ ['pescada','Pescada Amarela Meunière (metade do prato)','Refeição na loja',450,42,10,'Com legumes grelhados, sem o arroz. Divida ou leve metade'],
+ ['salmao','Salmão em Crosta de Gergelim (metade do prato)','Refeição na loja',550,45,12,'Sem arroz; o teriyaki tem açúcar, peça pouco molho'],
+ ['caldoPeixe','Caldinho de Peixe (entradinha)','Lanche na loja',180,14,10,'R$ 25'],
+ ['caldoCamarao','Caldinho de Camarão (entradinha)','Lanche na loja',200,14,12,'R$ 25'],
+ ['alhoOleo','Camarão no alho e óleo (135 g)','Lanche na loja',260,30,3,'Sem pão. R$ 78'],
+ ['ceviche','Ceviche de Salmão','Lanche na loja',250,28,5,'Sem as torradas. R$ 101'],
+ ['kidsFrango','Kids Frango só com legumes (100 g)','Lanche na loja',250,32,10,'Sem arroz e sem batata'],
+ ['iogurte','Iogurte natural ou whey + 1 fruta','Lanche na loja',250,25,30,'Leve de casa'],
+ ['crispy','Frango Crispy (1 pessoa)','Ocasional',1000,45,90,'Frito: deixe para a folga'],
+ ['parmegiana','Filé à Parmegiana (1 pessoa)','Ocasional',1100,50,90,'No máximo 1 vez na semana'],
+ ['ccbambu','Camarão Coco Bambu (1 pessoa)','Ocasional',1000,35,90,'Cremoso e gratinado'],
+ ['strogonoff','Strogonoff de Filé Mignon (metade do prato)','Ocasional',800,45,60,''],
+ ['picanha','Picanha Coco Bambu (meia porção, dividida)','Ocasional',900,50,40,'Só dividindo'],
+ ['isca','Isca de Peixe (130 g) ou Lula à Doré','Ocasional',550,25,40,'Empanados'],
+ ['cafeOvos','3 ovos mexidos + 1 pão integral + 1 fruta','Café em casa',420,30,40,'Com a creatina'],
+ ['cafeIogurte','Iogurte natural 170 g + 30 g de aveia + fruta + whey','Café em casa',380,35,45,''],
+ ['tapioca','Tapioca média com 2 ovos e queijo branco','Café em casa',380,24,45,''],
+ ['vitamina','Vitamina: leite desnatado + banana + aveia + whey','Café em casa',420,38,50,''],
+ ['cafeLoja','3 ovos mexidos + 1 pão + 1 fruta','Café em casa',420,30,40,'Nos dias de abertura, servido na loja'],
+ ['omelete','Omelete de 3 ovos com legumes + salada','Jantar em casa',350,24,10,''],
+ ['frangoCasa','150 g de frango grelhado + legumes + salada','Jantar em casa',350,45,12,''],
+ ['atum','Atum ou sardinha + salada grande com azeite','Jantar em casa',380,35,8,''],
+ ['sopa','Sopa de legumes com 150 g de frango desfiado','Jantar em casa',350,38,25,''],
+ ['madrugada','Iogurte natural ou 2 ovos','Jantar em casa',150,12,6,'Só se tiver fome depois do fechamento'],
 ];
+const P=Object.fromEntries(PRATOS.map(x=>[x[0],x]));
 const TREINOS={
  'Musculação A':'Corpo todo, 3×10–12: agachamento, supino, remada, elevação pélvica, prancha. 45 min + 15 min de caminhada em Z2 (FC 125–154).',
  'Musculação B':'Corpo todo, 3×10–12: terra romeno, desenvolvimento, puxada, afundo, abdominal. 45 min + 15 min de caminhada em Z2.',
@@ -228,27 +235,27 @@ function treinosSemana(){
  return out}
 
 function agenda(k,treino){
- // Horários informados pelo Dimas em 11/12: Abertura 7h30–19h (café na loja 8h30); Intercalado 9h30–19h30; Fechamento 10h–1h.
+ // Horários do Dimas (11/12): Abertura 7h30–19h (em casa só café puro, creatina e pré-treino; café da manhã na loja 8h30); Intercalado 9h30–19h30; Fechamento 10h–1h.
  const e=escala[k];const t=e?.t||'FO';const T=perfil.turnos;const it=[];const add=(h,k2,txt,cls)=>it.push({h,k:k2,txt,cls});
+ const ref=(h,rotulo,...ids)=>{const ps=ids.map(id=>P[id]);it.push({h,k:'Refeição',txt:rotulo+': '+ps.map(p=>p[1]+(p[6]&&!/^R\$|^Nos dias/.test(p[6])?' ('+p[6].replace(/\. R\$.*$/,'').toLowerCase()+')':'')).join(' + '),
+  kcal:ps.reduce((a,p)=>a+p[3],0),p:ps.reduce((a,p)=>a+p[4],0),c:ps.reduce((a,p)=>a+p[5],0)})};
  const loja=e?.loja?' · '+e.loja:'';const treinaDe=treino&&treino!=='Descanso';const forte=treinaDe&&!/Caminhada/.test(treino);
- if(t==='FO'||!e){add(8,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');
-  if(treinaDe)add(10,'Treino',treino,'train');add(12.5,'Refeição','Almoço: prato montado com 150 g de proteína grelhada');
-  add(16,'Refeição','Lanche: iogurte natural ou whey + fruta');add(19.5,'Refeição','Jantar leve: frango ou omelete com legumes e salada');add(23,'Sono','Dormir (meta de 7 a 8 h)')}
- else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Em casa: café puro + creatina + pré-treino');
-  add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos mexidos, pão e fruta (ou iogurte com aveia)');
-  add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
-  if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: frango ou omelete com legumes'+(forte?' + 3 colheres de arroz':''));
-  add(s-1+16,'Sono','Dormir (8 h de sono até '+hh(s-1)+')')}
- else if(t==='I'){const s=T.I.ini,f=T.I.fim;add(s-1.5,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');add(s,'Turno','Entra'+loja,'work');
-  add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');add(16.5,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
-  if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: omelete ou sopa com frango'+(forte?' + 3 colheres de arroz':''));add(23.5,'Sono','Dormir')}
- else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(s-1.5,'Sono','Acordar (deitou por volta de '+hh(f+1)+')');add(s-1.25,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');
-  if(treinaDe)add(s-.75,'Treino',treino+(forte?'':' (ida a pé ou 20 min antes de sair)'),'train');add(s,'Turno','Entra'+loja,'work');
-  add(13,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(17,'Refeição','Lanche: iogurte ou whey + fruta');
-  add(20.5,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');
-  add(f+.25,'Refeição','Só se tiver fome: 2 ovos ou iogurte natural');add(f+.75,'Sono','Dormir')}
- else{const s=T.AF.ini,f=T.AF.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Em casa: café puro + creatina + pré-treino');add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos, pão e fruta');add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');
-  add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(20,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');add(f+.25,'Refeição','Só se tiver fome: algo leve e proteico');add(f+.75,'Sono','Dormir')}
+ if(t==='FO'||!e){ref(8,'Café em casa','cafeOvos');if(treinaDe)add(10,'Treino',treino,'train');
+  ref(12.5,'Almoço',forte?'frangoArroz':'frango');ref(16,'Lanche','iogurte');ref(19.5,'Jantar em casa','frangoCasa');add(23,'Sono','Dormir (meta de 7 a 8 h)')}
+ else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1,'Sono','Acordar');add(s-.75,'Em casa','Café puro + creatina + pré-treino');
+  add(s,'Turno','Entra'+loja,'work');ref(s+1,'Café na loja','cafeLoja');ref(12.5,'Almoço na loja',forte?'frangoArroz':'frango');
+  ref(16,'Lanche na loja','ceviche','fruta');add(f,'Turno','Sai, levando o jantar','work');
+  if(treinaDe)add(f+.75,'Treino',treino,'train');ref(treinaDe?f+2:f+1.5,'Jantar (levado da loja)',forte?'tilapiaArroz':'tilapiaDupla');add(s-1+16,'Sono','Dormir (8 h de sono até '+hh(s-1)+')')}
+ else if(t==='I'){const s=T.I.ini,f=T.I.fim;ref(s-1.5,'Café em casa','cafeOvos');add(s,'Turno','Entra'+loja,'work');
+  ref(12.5,'Almoço na loja',forte?'kidsFrangoDuplo':'file');ref(16.5,'Lanche na loja','alhoOleo');add(f,'Turno','Sai, levando o jantar','work');
+  if(treinaDe)add(f+.75,'Treino',treino,'train');ref(treinaDe?f+2:f+1.5,'Jantar (levado da loja)',forte?'frangoArroz':'frango');add(23.5,'Sono','Dormir')}
+ else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(s-1.5,'Sono','Acordar (deitou por volta de '+hh(f+1)+')');ref(s-1.25,'Café em casa','cafeOvos');
+  if(treinaDe)add(s-.75,'Treino',treino,'train');add(s,'Turno','Entra'+loja,'work');
+  ref(13,'Almoço na loja','kidsFrangoDuplo');ref(17,'Lanche na loja','caldoCamarao');ref(20.5,'Jantar na loja','caesar');add(f,'Turno','Sai','work');
+  ref(f+.25,'Se tiver fome','madrugada');add(f+.75,'Sono','Dormir')}
+ else{const s=T.AF.ini,f=T.AF.fim;add(s-1,'Sono','Acordar');add(s-.75,'Em casa','Café puro + creatina + pré-treino');add(s,'Turno','Entra'+loja,'work');
+  ref(s+1,'Café na loja','cafeLoja');ref(12.5,'Almoço na loja','tilapiaDupla');ref(16,'Lanche na loja','ceviche');ref(20,'Jantar na loja','frango');
+  ref(23,'Lanche da noite','caldoPeixe');add(f,'Turno','Sai','work');add(f+.75,'Sono','Dormir')}
  return it.sort((a,b)=>a.h-b.h)}
 
 function diaPlano(k){const g=plano?.dias?.find(d=>d.data===k);const tr=treinosSemana();
@@ -256,14 +263,15 @@ function diaPlano(k){const g=plano?.dias?.find(d=>d.data===k);const tr=treinosSe
  return{treino:tr[k],itens:agenda(k,tr[k])}}
 
 function renderHoje(){const k=ymd(today);const e=escala[k];const dp=diaPlano(k);const treina=dp.treino&&!/Descanso|Caminhada/.test(dp.treino);
- const m=metas(treina);const kcal=dp.kcal||m.kcal,prot=dp.prot||m.prot;
+ const m=metas(treina);const pk=dp.itens.reduce((a,x)=>a+(x.kcal||0),0),pp=dp.itens.reduce((a,x)=>a+(x.p||0),0);const kcal=dp.kcal||pk||m.kcal,prot=dp.prot||pp||m.prot;
  $('hTitle').textContent=DIAS[today.getDay()]+', '+today.getDate()+'/'+(today.getMonth()+1);
  $('hPill').textContent=e?(TNOME[e.t]||e.turno)+(e.loja?' · '+e.loja:''):'Sem escala lançada';
  const passos=saude?.['Passos'];
- $('rings').innerHTML=[[kcal.toLocaleString('pt-BR'),'kcal meta'],[prot+' g','proteína'],[passos?Number(passos).toLocaleString('pt-BR'):'—','passos ontem']]
+ $('rings').innerHTML=[[kcal.toLocaleString('pt-BR'),'kcal no plano'],[prot+' g','proteína'],[passos?Number(passos).toLocaleString('pt-BR'):'—','passos ontem']]
   .map(([a,b])=>`<div class="ring"><div class="num">${esc(a)}</div><div class="mut">${esc(b)}</div></div>`).join('');
  const feitas=reg.feitas||[];
- $('tl').innerHTML=dp.itens.map((x,i)=>`<li class="${x.cls||''}"><div><div class="h">${hh(x.h)}</div><div class="k">${esc(x.k)}</div></div><div>${x.k==='Refeição'?`<label><input type="checkbox" data-i="${i}" ${feitas.includes(i)?'checked':''}><span>${esc(x.txt)}</span></label>`:esc(x.txt)}</div></li>`).join('')+(dp.nota?`<li><div></div><div class="mut">${esc(dp.nota)}</div></li>`:'');
+ const tot=dp.itens.reduce((a,x)=>({k:a.k+(x.kcal||0),p:a.p+(x.p||0),c:a.c+(x.c||0)}),{k:0,p:0,c:0});
+ $('tl').innerHTML=dp.itens.map((x,i)=>`<li class="${x.cls||''}"><div><div class="h">${hh(x.h)}</div><div class="k">${esc(x.k)}</div></div><div>${x.k==='Refeição'?`<label><input type="checkbox" data-i="${i}" ${feitas.includes(i)?'checked':''}><span>${esc(x.txt)}${x.kcal?`<span class="mut" style="display:block">~${x.kcal} kcal · ${x.p} g prot. · ${x.c} g carb.</span>`:''}</span></label>`:esc(x.txt)}</div></li>`).join('')+(tot.k?`<li><div><div class="k">Total</div></div><div><strong>~${tot.k.toLocaleString('pt-BR')} kcal · ${tot.p} g de proteína · ${tot.c} g de carboidrato</strong><div class="mut">Estimativa das refeições acima. Déficit leve para perder gordura: se bater muita fome ou cansaço, some 3 colheres de arroz no almoço.</div></div></li>`:'')+(dp.nota?`<li><div></div><div class="mut">${esc(dp.nota)}</div></li>`:'');
  $('treinoHoje').innerHTML=`<span class="tag t">${esc(dp.treino)}</span><p style="margin:8px 0 0">${esc(TREINOS[dp.treino]||'')}</p>`;
  $('rPeso').value=reg.peso??'';$('rSono').value=reg.sono??'';
  $('rEnergia').innerHTML=[1,2,3,4,5].map(n=>`<button data-e="${n}" class="${reg.energia===n?'on':''}" aria-label="Energia ${n} de 5">${n}</button>`).join('');
@@ -289,8 +297,8 @@ function renderSaude(){if(!saude){$('saude').innerHTML='<p class="mut">A planilh
  $('saude').innerHTML=`<div class="stats">${c.filter(([a])=>saude[a]).map(([a,b])=>`<div><span class="num">${esc(saude[a])}</span><span class="mut">${esc(b)}</span></div>`).join('')}</div><p class="note">Dia ${esc(saude['Data']||'')}. ${+saude['Passos']>15000?'Dia de muitos passos: some 150 a 250 kcal à meta se sentir fome.':''}</p>`}
 
 let filtro='Todos';
-function renderCardapio(){$('filtros').innerHTML=['Todos','Proteico','Leve','Ocasional','Café em casa','Jantar em casa'].map(f=>`<button data-f="${f}" class="${f===filtro?'on':''}">${f}</button>`).join('');
- $('pratos').innerHTML=PRATOS.filter(p=>filtro==='Todos'||p[1]===filtro).map(p=>`<div class="dish"><div><strong>${esc(p[0])}</strong><div><span class="tag${p[1]==='Ocasional'?' t':p[1].includes('casa')?' ok':''}">${p[1]}</span></div><div class="mut">${esc(p[4])}</div></div><div class="num">~${p[2]} kcal<div class="mut">${p[3]} g prot.</div></div></div>`).join('')}
+function renderCardapio(){$('filtros').innerHTML=['Todos','Refeição na loja','Lanche na loja','Ocasional','Café em casa','Jantar em casa'].map(f=>`<button data-f="${f}" class="${f===filtro?'on':''}">${f}</button>`).join('');
+ $('pratos').innerHTML=PRATOS.filter(p=>filtro==='Todos'||p[2]===filtro).map(p=>`<div class="dish"><div><strong>${esc(p[1])}</strong><div><span class="tag${p[2]==='Ocasional'?' t':p[2].includes('casa')?' ok':''}">${esc(p[2])}</span></div><div class="mut">${esc(p[6])}</div></div><div class="num">~${p[3]} kcal<div class="mut">${p[4]} g prot.<br>${p[5]} g carb.</div></div></div>`).join('')}
 
 function renderPerfil(){$('pPeso').value=perfil.peso;$('pAlt').value=perfil.alt;$('pIdade').value=perfil.idade;$('pDias').value=perfil.dias;$('pLocal').value=perfil.local;$('pComida').value=perfil.comida;
  const T=perfil.turnos;$('turnosForm').innerHTML=['A','F','I','AF'].map(t=>`<div class="grid2" style="margin-bottom:8px"><div><label for="ti${t}">${TNOME[t]}: entra</label><input id="ti${t}" type="number" step="0.5" value="${T[t].ini}"></div><div><label for="tf${t}">sai (25 = 1h da manhã)</label><input id="tf${t}" type="number" step="0.5" value="${T[t].fim}"></div></div>`).join('')}
