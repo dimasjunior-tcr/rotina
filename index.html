@@ -143,7 +143,7 @@ nav a.on{color:var(--coral)}
       <div style="margin-bottom:10px"><label for="sUrl">Endereço do receptor (termina em /exec)</label><input id="sUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div>
       <div><label for="sChave">Chave</label><input id="sChave" type="password" autocomplete="off"></div>
     </div>
-    <p class="note" id="pStatus">Valores marcados como provisórios até você confirmar.</p>
+    <p class="note" id="pStatus">Horários dos turnos informados por você em 11/12. Peso ainda provisório até você confirmar.</p>
   </section>
 </main>
 <nav id="nav">
@@ -166,7 +166,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const SHEET='1v4A40WWhvnd_JN6Khf8UNT4I9K5NcBURakZUObfWYCc';
 
 const DEF_PERFIL={peso:80,alt:'',idade:'',dias:4,local:'Academia',comida:'Pratos do cardápio',provisorio:true,
- turnos:{A:{ini:9,fim:17},F:{ini:15,fim:24},I:{ini:9,fim:21,pausa:[15,18]},AF:{ini:9,fim:24}}};
+ turnos:{A:{ini:7.5,fim:19},F:{ini:10,fim:25},I:{ini:9.5,fim:19.5},AF:{ini:7.5,fim:25}},turnosVer:2};
 let perfil=JSON.parse(JSON.stringify(DEF_PERFIL));
 let escala={};let strava=[];let saude=null;let plano=null;let reg={};let db=null;
 const TNOME={A:'Abertura',F:'Fechamento',I:'Intercalado',AF:'Abertura e fechamento',FO:'Folga'};
@@ -219,33 +219,36 @@ function metas(treina){const p=+perfil.peso||80;let k;
 function treinosSemana(){
  const out={};const fila=['Musculação A','Corrida intervalada','Musculação B','Musculação C','Corrida intervalada','Musculação A'].slice(0,Math.max(2,Math.min(6,+perfil.dias||4)));
  const dias=[...Array(7)].map((_,i)=>ymd(addD(today,i)));
- const pref=k=>{const t=escala[k]?.t;return t==='FO'?0:t==='F'?1:t==='A'?2:t==='AF'?9:t==='I'?8:3};
+ const pref=k=>{const t=escala[k]?.t;return t==='FO'?0:t==='A'?1:t==='I'?2:t==='AF'?9:t==='F'?8:3};
  const ordem=[...dias].sort((a,b)=>pref(a)-pref(b));const usados=new Set();
  for(const s of fila){const forca=s.startsWith('Mus');
   const d=ordem.find(k=>!usados.has(k)&&pref(k)<8&&!(forca&&[-1,1].some(o=>(out[ymd(addD(parseYmd(k),o))]||'').startsWith('Mus'))));
   if(d){usados.add(d);out[d]=s}}
- dias.forEach((k,i)=>{if(!out[k])out[k]=(escala[k]?.t==='AF'||i%2)?'Descanso':'Caminhada leve'});
+ dias.forEach((k,i)=>{if(!out[k])out[k]=(escala[k]?.t==='AF'||escala[k]?.t==='F'||i%2)?'Descanso':'Caminhada leve'});
  return out}
 
 function agenda(k,treino){
+ // Horários informados pelo Dimas em 11/12: Abertura 7h30–19h (café na loja 8h30); Intercalado 9h30–19h30; Fechamento 10h–1h.
  const e=escala[k];const t=e?.t||'FO';const T=perfil.turnos;const it=[];const add=(h,k2,txt,cls)=>it.push({h,k:k2,txt,cls});
- const loja=e?.loja?' · '+e.loja:'';const treinaDe=treino&&treino!=='Descanso';
- if(t==='FO'||!e){add(8,'Refeição','Café: 3 ovos, pão integral, fruta (35 g de proteína)');
+ const loja=e?.loja?' · '+e.loja:'';const treinaDe=treino&&treino!=='Descanso';const forte=treinaDe&&!/Caminhada/.test(treino);
+ if(t==='FO'||!e){add(8,'Refeição','Café em casa: 3 ovos, pão integral, fruta');
   if(treinaDe)add(10,'Treino',treino,'train');add(12.5,'Refeição','Almoço: prato montado com 150 g de proteína grelhada');
-  add(16,'Refeição','Lanche: iogurte natural ou whey + fruta');add(19.5,'Refeição','Jantar leve: frango ou omelete com legumes e salada')}
- else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1.5,'Refeição','Café: ovos, pão integral, fruta');add(s,'Turno','Entra'+loja,'work');
-  add(s+3.5,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(f-1,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
-  if(treinaDe)add(f+1.5,'Treino',treino,'train');add(f+3,'Refeição','Jantar leve em casa: frango ou omelete com legumes')}
- else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(9,'Refeição','Café: ovos, pão integral, fruta');if(treinaDe)add(10,'Treino',treino,'train');
-  add(12.5,'Refeição','Almoço reforçado em casa: 150 g de proteína, arroz, feijão, salada');add(s,'Turno','Entra'+loja,'work');
-  add(s+3.5,'Refeição','Refeição na loja: Frango Grelhado ou Caesar com frango');add(s+7,'Refeição','Lanche leve: fruta + castanhas ou iogurte');add(f,'Turno','Sai','work');
-  add(f+.5,'Refeição','Só se tiver fome: 2 ovos ou iogurte natural')}
- else if(t==='I'){const s=T.I.ini,f=T.I.fim,p=T.I.pausa||[15,18];add(s-1.5,'Refeição','Café: ovos, pão integral, fruta');add(s,'Turno','Entra'+loja,'work');
-  add(12,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');add(p[0],'Turno','Intervalo','work');
-  add(p[0]+.5,'Refeição','Lanche reforçado: sanduíche de frango ou iogurte com aveia');if(treinaDe)add(p[0]+1,'Treino',treino,'train');
-  add(p[1],'Turno','Volta','work');add(f,'Turno','Sai','work');add(f+.5,'Refeição','Jantar leve em casa: omelete ou sopa com frango')}
- else{const s=T.AF.ini,f=T.AF.fim;add(s-1.5,'Refeição','Café reforçado');add(s,'Turno','Entra'+loja,'work');add(12.5,'Refeição','Almoço na loja: grelhado com legumes');
-  add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(19.5,'Refeição','Refeição na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');add(f+.5,'Refeição','Só se tiver fome: algo leve e proteico')}
+  add(16,'Refeição','Lanche: iogurte natural ou whey + fruta');add(19.5,'Refeição','Jantar leve: frango ou omelete com legumes e salada');add(23,'Sono','Dormir (meta de 7 a 8 h)')}
+ else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Antes de sair (opcional): fruta ou café com leite');
+  add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos mexidos, pão e fruta (ou iogurte com aveia)');
+  add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
+  if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: frango ou omelete com legumes'+(forte?' + 3 colheres de arroz':''));
+  add(s-1+16,'Sono','Dormir (8 h de sono até '+hh(s-1)+')')}
+ else if(t==='I'){const s=T.I.ini,f=T.I.fim;add(s-1.5,'Refeição','Café em casa: 3 ovos, pão integral, fruta');add(s,'Turno','Entra'+loja,'work');
+  add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');add(16.5,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
+  if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: omelete ou sopa com frango'+(forte?' + 3 colheres de arroz':''));add(23.5,'Sono','Dormir')}
+ else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(s-1.5,'Sono','Acordar (deitou por volta de '+hh(f+1)+')');add(s-1.25,'Refeição','Café em casa: 3 ovos, pão integral, fruta');
+  if(treinaDe)add(s-.75,'Treino',treino+(forte?'':' (ida a pé ou 20 min antes de sair)'),'train');add(s,'Turno','Entra'+loja,'work');
+  add(13,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(17,'Refeição','Lanche: iogurte ou whey + fruta');
+  add(20.5,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');
+  add(f+.25,'Refeição','Só se tiver fome: 2 ovos ou iogurte natural');add(f+.75,'Sono','Dormir')}
+ else{const s=T.AF.ini,f=T.AF.fim;add(s-1,'Sono','Acordar');add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos, pão e fruta');add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');
+  add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(20,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');add(f+.25,'Refeição','Só se tiver fome: algo leve e proteico');add(f+.75,'Sono','Dormir')}
  return it.sort((a,b)=>a.h-b.h)}
 
 function diaPlano(k){const g=plano?.dias?.find(d=>d.data===k);const tr=treinosSemana();
@@ -264,7 +267,7 @@ function renderHoje(){const k=ymd(today);const e=escala[k];const dp=diaPlano(k);
  $('treinoHoje').innerHTML=`<span class="tag t">${esc(dp.treino)}</span><p style="margin:8px 0 0">${esc(TREINOS[dp.treino]||'')}</p>`;
  $('rPeso').value=reg.peso??'';$('rSono').value=reg.sono??'';
  $('rEnergia').innerHTML=[1,2,3,4,5].map(n=>`<button data-e="${n}" class="${reg.energia===n?'on':''}" aria-label="Energia ${n} de 5">${n}</button>`).join('');
- const prov=perfil.provisorio?' Horários e peso ainda provisórios.':'';
+ const prov=perfil.provisorio?' Peso, altura e idade: confirme em Perfil.':'';
  $('hSub').textContent=(plano?'Plano gerado pelo Claude.':'Plano pelas regras de cada turno.')+prov}
 
 function renderSemana(){const tr=treinosSemana();
@@ -290,7 +293,7 @@ function renderCardapio(){$('filtros').innerHTML=['Todos','Proteico','Leve','Oca
  $('pratos').innerHTML=PRATOS.filter(p=>filtro==='Todos'||p[1]===filtro).map(p=>`<div class="dish"><div><strong>${esc(p[0])}</strong><div><span class="tag${p[1]==='Ocasional'?' t':p[1].includes('casa')?' ok':''}">${p[1]}</span></div><div class="mut">${esc(p[4])}</div></div><div class="num">~${p[2]} kcal<div class="mut">${p[3]} g prot.</div></div></div>`).join('')}
 
 function renderPerfil(){$('pPeso').value=perfil.peso;$('pAlt').value=perfil.alt;$('pIdade').value=perfil.idade;$('pDias').value=perfil.dias;$('pLocal').value=perfil.local;$('pComida').value=perfil.comida;
- const T=perfil.turnos;$('turnosForm').innerHTML=['A','F','I','AF'].map(t=>`<div class="grid2" style="margin-bottom:8px"><div><label for="ti${t}">${TNOME[t]}: entra</label><input id="ti${t}" type="number" step="0.5" value="${T[t].ini}"></div><div><label for="tf${t}">sai (24 = meia-noite)</label><input id="tf${t}" type="number" step="0.5" value="${T[t].fim}"></div></div>`).join('')}
+ const T=perfil.turnos;$('turnosForm').innerHTML=['A','F','I','AF'].map(t=>`<div class="grid2" style="margin-bottom:8px"><div><label for="ti${t}">${TNOME[t]}: entra</label><input id="ti${t}" type="number" step="0.5" value="${T[t].ini}"></div><div><label for="tf${t}">sai (25 = 1h da manhã)</label><input id="tf${t}" type="number" step="0.5" value="${T[t].fim}"></div></div>`).join('')}
 
 function renderAll(){renderHoje();renderSemana();renderStrava();renderSaude();renderCardapio();renderPerfil()}
 
@@ -306,7 +309,7 @@ const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){ret
 const LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 async function salvar(path,obj){LSs(path,obj)}
 const regPath=()=>'registros/'+ymd(today);
-perfil=LS('perfil/main')||perfil;plano=null;reg=LS(regPath())||{};
+perfil=LS('perfil/main')||perfil;if(perfil.turnosVer!==2)perfil={...perfil,turnos:DEF_PERFIL.turnos,turnosVer:2};plano=null;reg=LS(regPath())||{};
 
 $('tl').addEventListener('change',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;const f=new Set(reg.feitas||[]);e.target.checked?f.add(i):f.delete(i);reg={...reg,feitas:[...f]};salvar(regPath(),reg)});
 $('rEnergia').addEventListener('click',e=>{const n=+e.target.dataset.e;if(!n)return;reg={...reg,energia:n};salvar(regPath(),reg);renderHoje();$('rStatus').textContent='Salvo.'});
