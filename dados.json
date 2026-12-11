@@ -1,0 +1,213 @@
+{
+ "atualizado": "2026-12-10T23:59-03:00",
+ "escala": {
+  "2026-12-03": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-04": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2026-12-05": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2026-12-06": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2026-12-07": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-08": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-09": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-10": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-11": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2026-12-12": {
+   "turno": "Fechamento",
+   "loja": "Tucuruvi"
+  },
+  "2026-12-13": {
+   "turno": "Fechamento",
+   "loja": "Tucuruvi"
+  },
+  "2026-12-14": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-15": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2026-12-16": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-17": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-18": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-19": {
+   "turno": "Abertura e fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-20": {
+   "turno": "Abertura e fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-21": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-22": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-23": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2026-12-24": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2026-12-25": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-26": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2026-12-27": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2026-12-28": {
+   "turno": "Abertura e fechamento",
+   "loja": "Anhembi"
+  },
+  "2026-12-29": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2026-12-30": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2026-12-31": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  }
+ },
+ "strava": [
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-09T22:57:36",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1785
+   }
+  },
+  {
+   "name": "Corrida noturna",
+   "sport_type": "Run",
+   "start_local": "2026-12-09T21:55:30",
+   "summary": {
+    "distance": 3.57,
+    "distance_display": "3.57 km",
+    "moving_time": 2023
+   }
+  },
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-08T22:44:21",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 3089
+   }
+  },
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-08T21:49:08",
+   "summary": {
+    "distance": 4.42,
+    "distance_display": "4.42 km",
+    "moving_time": 2558
+   }
+  },
+  {
+   "name": "Corrida noturna",
+   "sport_type": "Run",
+   "start_local": "2026-12-02T21:38:56",
+   "summary": {
+    "distance": 1.26,
+    "distance_display": "1.26 km",
+    "moving_time": 947
+   }
+  },
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-02T21:15:10",
+   "summary": {
+    "distance": 1.68,
+    "distance_display": "1.68 km",
+    "moving_time": 1131
+   }
+  },
+  {
+   "name": "Caminhada na hora do almoço",
+   "sport_type": "Walk",
+   "start_local": "2026-11-19T12:02:27",
+   "summary": {
+    "distance": 1.01,
+    "distance_display": "1.01 km",
+    "moving_time": 618
+   }
+  },
+  {
+   "name": "Corrida ao entardecer",
+   "sport_type": "Run",
+   "start_local": "2026-11-18T20:31:01",
+   "summary": {
+    "distance": 1.2,
+    "distance_display": "1.20 km",
+    "moving_time": 2053
+   }
+  },
+  {
+   "name": "Corrida noturna",
+   "sport_type": "Run",
+   "start_local": "2026-11-17T21:10:22",
+   "summary": {
+    "distance": 2.38,
+    "distance_display": "2.38 km",
+    "moving_time": 1096
+   }
+  }
+ ]
+}
