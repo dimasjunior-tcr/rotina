@@ -231,23 +231,23 @@ function agenda(k,treino){
  // Horários informados pelo Dimas em 11/12: Abertura 7h30–19h (café na loja 8h30); Intercalado 9h30–19h30; Fechamento 10h–1h.
  const e=escala[k];const t=e?.t||'FO';const T=perfil.turnos;const it=[];const add=(h,k2,txt,cls)=>it.push({h,k:k2,txt,cls});
  const loja=e?.loja?' · '+e.loja:'';const treinaDe=treino&&treino!=='Descanso';const forte=treinaDe&&!/Caminhada/.test(treino);
- if(t==='FO'||!e){add(8,'Refeição','Café em casa: 3 ovos, pão integral, fruta');
+ if(t==='FO'||!e){add(8,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');
   if(treinaDe)add(10,'Treino',treino,'train');add(12.5,'Refeição','Almoço: prato montado com 150 g de proteína grelhada');
   add(16,'Refeição','Lanche: iogurte natural ou whey + fruta');add(19.5,'Refeição','Jantar leve: frango ou omelete com legumes e salada');add(23,'Sono','Dormir (meta de 7 a 8 h)')}
- else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Antes de sair (opcional): fruta ou café com leite');
+ else if(t==='A'){const s=T.A.ini,f=T.A.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Em casa: café puro + creatina + pré-treino');
   add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos mexidos, pão e fruta (ou iogurte com aveia)');
   add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
   if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: frango ou omelete com legumes'+(forte?' + 3 colheres de arroz':''));
   add(s-1+16,'Sono','Dormir (8 h de sono até '+hh(s-1)+')')}
- else if(t==='I'){const s=T.I.ini,f=T.I.fim;add(s-1.5,'Refeição','Café em casa: 3 ovos, pão integral, fruta');add(s,'Turno','Entra'+loja,'work');
+ else if(t==='I'){const s=T.I.ini,f=T.I.fim;add(s-1.5,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');add(s,'Turno','Entra'+loja,'work');
   add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');add(16.5,'Refeição','Lanche: iogurte ou whey + fruta');add(f,'Turno','Sai','work');
   if(treinaDe)add(f+.75,'Treino',treino,'train');add(treinaDe?f+2:f+1.5,'Refeição','Jantar leve em casa: omelete ou sopa com frango'+(forte?' + 3 colheres de arroz':''));add(23.5,'Sono','Dormir')}
- else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(s-1.5,'Sono','Acordar (deitou por volta de '+hh(f+1)+')');add(s-1.25,'Refeição','Café em casa: 3 ovos, pão integral, fruta');
+ else if(t==='F'){const s=T.F.ini,f=T.F.fim;add(s-1.5,'Sono','Acordar (deitou por volta de '+hh(f+1)+')');add(s-1.25,'Refeição','Café em casa: 3 ovos, pão integral, fruta + creatina');
   if(treinaDe)add(s-.75,'Treino',treino+(forte?'':' (ida a pé ou 20 min antes de sair)'),'train');add(s,'Turno','Entra'+loja,'work');
   add(13,'Refeição','Almoço na loja: Frango Grelhado ou Tilápia Grelhada');add(17,'Refeição','Lanche: iogurte ou whey + fruta');
   add(20.5,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');
   add(f+.25,'Refeição','Só se tiver fome: 2 ovos ou iogurte natural');add(f+.75,'Sono','Dormir')}
- else{const s=T.AF.ini,f=T.AF.fim;add(s-1,'Sono','Acordar');add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos, pão e fruta');add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');
+ else{const s=T.AF.ini,f=T.AF.fim;add(s-1,'Sono','Acordar');add(s-.75,'Refeição','Em casa: café puro + creatina + pré-treino');add(s,'Turno','Entra'+loja,'work');add(s+1,'Refeição','Café na loja: ovos, pão e fruta');add(12.5,'Refeição','Almoço na loja: Frango Grelhado ou Filé Grelhado');
   add(16,'Refeição','Lanche: iogurte ou whey + fruta');add(20,'Refeição','Jantar na loja: Tilápia Grelhada ou Caesar com frango');add(f,'Turno','Sai','work');add(f+.25,'Refeição','Só se tiver fome: algo leve e proteico');add(f+.75,'Sono','Dormir')}
  return it.sort((a,b)=>a.h-b.h)}
 
