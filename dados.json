@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13T15:12-03:00",
+ "atualizado": "2026-12-13T16:12-03:00",
  "escala": {
   "2026-12-06": {
    "turno": "Folga",
@@ -113,7 +113,7 @@
    "start_local": "2026-12-13T11:29:16",
    "summary": {
     "distance": 15.33,
-    "distance_display": "",
+    "distance_display": "15.33 km",
     "moving_time": 9865
    }
   },
@@ -133,7 +133,7 @@
    "start_local": "2026-12-09T21:55:30",
    "summary": {
     "distance": 3.57,
-    "distance_display": "",
+    "distance_display": "3.57 km",
     "moving_time": 2023
    }
   },
@@ -153,7 +153,7 @@
    "start_local": "2026-12-08T21:49:08",
    "summary": {
     "distance": 4.42,
-    "distance_display": "",
+    "distance_display": "4.42 km",
     "moving_time": 2558
    }
   },
@@ -163,7 +163,7 @@
    "start_local": "2026-12-02T21:38:56",
    "summary": {
     "distance": 1.26,
-    "distance_display": "",
+    "distance_display": "1.26 km",
     "moving_time": 947
    }
   },
@@ -173,7 +173,7 @@
    "start_local": "2026-12-02T21:15:10",
    "summary": {
     "distance": 1.68,
-    "distance_display": "",
+    "distance_display": "1.68 km",
     "moving_time": 1131
    }
   },
@@ -183,7 +183,7 @@
    "start_local": "2026-11-19T12:02:27",
    "summary": {
     "distance": 1.01,
-    "distance_display": "",
+    "distance_display": "1.01 km",
     "moving_time": 618
    }
   },
@@ -193,7 +193,7 @@
    "start_local": "2026-11-18T20:31:01",
    "summary": {
     "distance": 1.2,
-    "distance_display": "",
+    "distance_display": "1.20 km",
     "moving_time": 2053
    }
   },
@@ -203,7 +203,7 @@
    "start_local": "2026-11-17T21:10:22",
    "summary": {
     "distance": 2.38,
-    "distance_display": "",
+    "distance_display": "2.38 km",
     "moving_time": 1096
    }
   }
