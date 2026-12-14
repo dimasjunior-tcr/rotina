@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14T18:12-03:00",
+ "atualizado": "2026-12-14T19:12-03:00",
  "escala": {
   "2026-12-07": {
    "turno": "Fechamento",
@@ -121,6 +121,16 @@
     "distance": 48.77,
     "distance_display": "48.77 km",
     "moving_time": 17965
+   }
+  },
+  {
+   "name": "Caminhada na hora do almoço",
+   "sport_type": "Walk",
+   "start_local": "2026-12-13T11:23:11",
+   "summary": {
+    "distance": 12.07,
+    "distance_display": "12.07 km",
+    "moving_time": 7009
    }
   },
   {
