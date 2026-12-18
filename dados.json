@@ -1,18 +1,6 @@
 {
- "atualizado": "2026-12-15T17:12-03:00",
+ "atualizado": "2026-12-18T12:00-03:00",
  "escala": {
-  "2026-12-08": {
-   "turno": "Intercalado, entra 9h",
-   "loja": "Anhembi"
-  },
-  "2026-12-09": {
-   "turno": "Intercalado, entra 9h",
-   "loja": "Anhembi"
-  },
-  "2026-12-10": {
-   "turno": "Fechamento",
-   "loja": "Anhembi"
-  },
   "2026-12-11": {
    "turno": "Abertura",
    "loja": "Anhembi"
@@ -100,11 +88,51 @@
  },
  "strava": [
   {
+   "name": "Treino ao entardecer",
+   "sport_type": "Workout",
+   "start_local": "2026-12-15T20:44:44",
+   "summary": {
+    "distance": 1.125,
+    "distance_display": "1.12 km",
+    "moving_time": 1124
+   }
+  },
+  {
+   "name": "Caminhada ao entardecer",
+   "sport_type": "Walk",
+   "start_local": "2026-12-15T20:44:39",
+   "summary": {
+    "distance": 0.842,
+    "distance_display": "0.84 km",
+    "moving_time": 2017
+   }
+  },
+  {
+   "name": "Treino noturno",
+   "sport_type": "Workout",
+   "start_local": "2026-12-13T21:09:10",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1317
+   }
+  },
+  {
+   "name": "Treino vespertino",
+   "sport_type": "Workout",
+   "start_local": "2026-12-13T17:24:40",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1197
+   }
+  },
+  {
    "name": "Treino na hora do almoço",
    "sport_type": "Workout",
    "start_local": "2026-12-13T11:29:16",
    "summary": {
-    "distance": 15.33,
+    "distance": 15.331,
     "distance_display": "15.33 km",
     "moving_time": 9865
    }
@@ -124,9 +152,19 @@
    "sport_type": "Walk",
    "start_local": "2026-12-13T11:23:11",
    "summary": {
-    "distance": 12.07,
+    "distance": 12.075,
     "distance_display": "12.07 km",
     "moving_time": 7009
+   }
+  },
+  {
+   "name": "Treino ao entardecer",
+   "sport_type": "Workout",
+   "start_local": "2026-12-11T20:37:51",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1619
    }
   },
   {
@@ -144,7 +182,7 @@
    "sport_type": "Run",
    "start_local": "2026-12-09T21:55:30",
    "summary": {
-    "distance": 3.57,
+    "distance": 3.571,
     "distance_display": "3.57 km",
     "moving_time": 2023
    }
@@ -164,7 +202,7 @@
    "sport_type": "Walk",
    "start_local": "2026-12-08T21:49:08",
    "summary": {
-    "distance": 4.42,
+    "distance": 4.426,
     "distance_display": "4.42 km",
     "moving_time": 2558
    }
@@ -174,7 +212,7 @@
    "sport_type": "Run",
    "start_local": "2026-12-02T21:38:56",
    "summary": {
-    "distance": 1.26,
+    "distance": 1.266,
     "distance_display": "1.26 km",
     "moving_time": 947
    }
@@ -187,36 +225,6 @@
     "distance": 1.68,
     "distance_display": "1.68 km",
     "moving_time": 1131
-   }
-  },
-  {
-   "name": "Caminhada na hora do almoço",
-   "sport_type": "Walk",
-   "start_local": "2026-11-19T12:02:27",
-   "summary": {
-    "distance": 1.01,
-    "distance_display": "1.01 km",
-    "moving_time": 618
-   }
-  },
-  {
-   "name": "Corrida ao entardecer",
-   "sport_type": "Run",
-   "start_local": "2026-11-18T20:31:01",
-   "summary": {
-    "distance": 1.2,
-    "distance_display": "1.20 km",
-    "moving_time": 2053
-   }
-  },
-  {
-   "name": "Corrida noturna",
-   "sport_type": "Run",
-   "start_local": "2026-11-17T21:10:22",
-   "summary": {
-    "distance": 2.38,
-    "distance_display": "2.38 km",
-    "moving_time": 1096
    }
   }
  ]
