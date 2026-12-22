@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T21:12-03:00",
+ "atualizado": "2026-12-21T22:12-03:00",
  "escala": {
   "2026-12-14": {
    "turno": "Intercalado, entra 9h",
@@ -75,6 +75,26 @@
   }
  },
  "strava": [
+  {
+   "name": "Caminhada ao entardecer",
+   "sport_type": "Walk",
+   "start_local": "2026-12-21T20:31:36",
+   "summary": {
+    "distance": 5.77,
+    "distance_display": "5.77 km",
+    "moving_time": 3223
+   }
+  },
+  {
+   "name": "Treino ao entardecer",
+   "sport_type": "Workout",
+   "start_local": "2026-12-21T20:31:24",
+   "summary": {
+    "distance": 5.836,
+    "distance_display": "5.83 km",
+    "moving_time": 3058
+   }
+  },
   {
    "name": "Treino ao entardecer",
    "sport_type": "Workout",
