@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T22:12-03:00",
+ "atualizado": "2026-12-21T23:12-03:00",
  "escala": {
   "2026-12-14": {
    "turno": "Intercalado, entra 9h",
@@ -75,6 +75,26 @@
   }
  },
  "strava": [
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-21T21:41:45",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 3727
+   }
+  },
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-21T21:41:39",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 3180
+   }
+  },
   {
    "name": "Caminhada ao entardecer",
    "sport_type": "Walk",
