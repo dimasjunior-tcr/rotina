@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T22:12-03:00",
+ "atualizado": "2026-12-22T23:13-03:00",
  "escala": {
   "2026-12-15": {
    "turno": "Abertura",
@@ -71,6 +71,56 @@
   }
  },
  "strava": [
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-22T22:25:08",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 931
+   }
+  },
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-22T22:21:15",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1176
+   }
+  },
+  {
+   "name": "Treino noturno",
+   "sport_type": "Workout",
+   "start_local": "2026-12-22T22:20:46",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 20
+   }
+  },
+  {
+   "name": "Treino noturno",
+   "sport_type": "Workout",
+   "start_local": "2026-12-22T22:20:15",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 6
+   }
+  },
+  {
+   "name": "Musculação noturna",
+   "sport_type": "WeightTraining",
+   "start_local": "2026-12-22T22:20:00",
+   "summary": {
+    "distance": 0,
+    "distance_display": "",
+    "moving_time": 1217
+   }
+  },
   {
    "name": "Treino noturno",
    "sport_type": "Workout",
