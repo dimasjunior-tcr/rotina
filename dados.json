@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T22:12-03:00",
+ "atualizado": "2026-12-23T23:12-03:00",
  "escala": {
   "2026-12-16": {
    "turno": "Intercalado, entra 9h",
@@ -67,6 +67,36 @@
   }
  },
  "strava": [
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-23T21:16:14",
+   "summary": {
+    "distance": 6.677,
+    "distance_display": "6.67 km",
+    "moving_time": 4254
+   }
+  },
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-23T21:15:48",
+   "summary": {
+    "distance": 7.003,
+    "distance_display": "7.00 km",
+    "moving_time": 4339
+   }
+  },
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-23T21:15:13",
+   "summary": {
+    "distance": 6.954,
+    "distance_display": "6.95 km",
+    "moving_time": 4434
+   }
+  },
   {
    "name": "Musculação noturna",
    "sport_type": "WeightTraining",
