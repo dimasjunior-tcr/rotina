@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T08:12-03:00",
+ "atualizado": "2026-12-30T09:12-03:00",
  "escala": {
   "2026-12-23": {
    "turno": "Abertura",
@@ -39,6 +39,16 @@
   }
  },
  "strava": [
+  {
+   "name": "Caminhada noturna",
+   "sport_type": "Walk",
+   "start_local": "2026-12-29T21:26:20",
+   "summary": {
+    "distance": 6.003,
+    "distance_display": "6.00 km",
+    "moving_time": 3201
+   }
+  },
   {
    "name": "Caminhada noturna",
    "sport_type": "Walk",
