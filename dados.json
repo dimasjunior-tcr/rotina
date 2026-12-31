@@ -1,10 +1,6 @@
 {
- "atualizado": "2026-12-30T23:12-03:00",
+ "atualizado": "2026-12-31T06:12-03:00",
  "escala": {
-  "2026-12-23": {
-   "turno": "Abertura",
-   "loja": "Anhembi"
-  },
   "2026-12-24": {
    "turno": "Abertura",
    "loja": "Anhembi"
@@ -347,26 +343,6 @@
     "distance": 4.426,
     "distance_display": "4.42 km",
     "moving_time": 2558
-   }
-  },
-  {
-   "name": "Corrida noturna",
-   "sport_type": "Run",
-   "start_local": "2026-12-02T21:38:56",
-   "summary": {
-    "distance": 1.266,
-    "distance_display": "1.26 km",
-    "moving_time": 947
-   }
-  },
-  {
-   "name": "Caminhada noturna",
-   "sport_type": "Walk",
-   "start_local": "2026-12-02T21:15:10",
-   "summary": {
-    "distance": 1.68,
-    "distance_display": "1.68 km",
-    "moving_time": 1131
    }
   }
  ]
