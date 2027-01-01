@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T19:12-03:00",
+ "atualizado": "2027-01-01T20:12-03:00",
  "escala": {
   "2026-12-25": {
    "turno": "Fechamento",
@@ -28,6 +28,126 @@
   "2026-12-31": {
    "turno": "Fechamento",
    "loja": "Anhembi"
+  },
+  "2027-01-02": {
+   "turno": "Abertura e fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-03": {
+   "turno": "Abertura e fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-04": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-05": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-06": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2027-01-07": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-08": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-09": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-10": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-11": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-12": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-13": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-14": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-15": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-16": {
+   "turno": "Fechamento",
+   "loja": "Tucuruvi"
+  },
+  "2027-01-17": {
+   "turno": "Fechamento",
+   "loja": "Tucuruvi"
+  },
+  "2027-01-18": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-19": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-20": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2027-01-21": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-22": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-23": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-24": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-25": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2027-01-26": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2027-01-27": {
+   "turno": "Intercalado, entra 9h",
+   "loja": "Anhembi"
+  },
+  "2027-01-28": {
+   "turno": "Abertura",
+   "loja": "Anhembi"
+  },
+  "2027-01-29": {
+   "turno": "Fechamento",
+   "loja": "Anhembi"
+  },
+  "2027-01-30": {
+   "turno": "Folga",
+   "loja": ""
+  },
+  "2027-01-31": {
+   "turno": "Fechamento",
+   "loja": "Tucuruvi"
   }
  },
  "strava": [
